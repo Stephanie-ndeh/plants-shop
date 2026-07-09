@@ -22,8 +22,16 @@ function submit() {
 
 <template>
   <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
-    <Breadcrumb :items="[{ label: t('shop.breadcrumbHome'), to: { name: 'home' } }, { label: t('contact.breadcrumb') }]" class="mb-6" />
-    <h1 class="mb-2 font-heading text-3xl font-semibold text-text-primary">{{ t('contact.title') }}</h1>
+    <Breadcrumb
+      :items="[
+        { label: t('shop.breadcrumbHome'), to: { name: 'home' } },
+        { label: t('contact.breadcrumb') },
+      ]"
+      class="mb-6"
+    />
+    <h1 class="mb-2 font-heading text-3xl font-semibold text-text-primary">
+      {{ t('contact.title') }}
+    </h1>
     <p class="mb-8 text-text-muted">{{ t('contact.subtitle') }}</p>
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">

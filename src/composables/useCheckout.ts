@@ -54,10 +54,7 @@ export function useCheckout() {
     state.isLoading = true
     state.error = null
     try {
-      const total = Math.max(
-        0,
-        cartStore.subtotal - cartStore.discountAmount + state.shippingRate,
-      )
+      const total = Math.max(0, cartStore.subtotal - cartStore.discountAmount + state.shippingRate)
       const order = await placeOrderRequest({
         items: cartStore.items,
         billing: state.billing,

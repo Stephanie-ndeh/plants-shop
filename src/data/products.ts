@@ -20,7 +20,8 @@ export const products: Product[] = [
     reviewCount: 32,
     sku: 'UR-MON-ALB',
     tags: ['variegated', 'aroid', 'collector'],
-    shortDescription: 'Striking white-and-green variegated Monstera deliciosa, rooted and established.',
+    shortDescription:
+      'Striking white-and-green variegated Monstera deliciosa, rooted and established.',
     description:
       'The Monstera Albo Borsigiana is one of the most sought-after variegated aroids among collectors, prized for its dramatic white sectoral and marbled variegation. Each plant is grown in bright, indirect light and shipped well-rooted with healthy foliage.',
     additionalInfo:
@@ -71,7 +72,8 @@ export const products: Product[] = [
     shortDescription: 'Elegant white-splashed Philodendron erubescens with red-tinged new growth.',
     description:
       'A climbing philodendron with crisp white variegation set against deep green leaves and reddish petioles. Provide a moss pole to support mature growth.',
-    additionalInfo: 'Care: bright indirect light, weekly watering, benefits from a support pole as it matures.',
+    additionalInfo:
+      'Care: bright indirect light, weekly watering, benefits from a support pole as it matures.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-03-11',
@@ -94,7 +96,8 @@ export const products: Product[] = [
     shortDescription: 'Dark bronze-green foliage with bold hot-pink variegation.',
     description:
       'A collector favorite for its high-contrast pink and near-black foliage. Variegation percentage varies leaf to leaf, adding character to every plant.',
-    additionalInfo: 'Care: bright indirect light; avoid pruning back to fully green sections to encourage pink growth.',
+    additionalInfo:
+      'Care: bright indirect light; avoid pruning back to fully green sections to encourage pink growth.',
     isFeatured: true,
     isLimitedAvailability: false,
     createdAt: '2026-02-27',
@@ -117,7 +120,8 @@ export const products: Product[] = [
     shortDescription: 'Deeply lobed leaves that emerge ghostly pale before maturing to green.',
     description:
       'Florida Ghost is prized for its dramatic leaf shape and the striking pale, almost translucent new growth that darkens as it matures.',
-    additionalInfo: 'Care: bright indirect light, consistent moisture, appreciates a humid environment.',
+    additionalInfo:
+      'Care: bright indirect light, consistent moisture, appreciates a humid environment.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-01-30',
@@ -140,7 +144,8 @@ export const products: Product[] = [
     shortDescription: 'Velvety heart-shaped leaves with luminous silver-white veining.',
     description:
       'One of the most photogenic aroids available, Anthurium crystallinum features deep green velvet foliage with dramatic contrasting veins that catch the light beautifully.',
-    additionalInfo: 'Care: medium-bright indirect light, high humidity (70%+), chunky well-aerated potting mix.',
+    additionalInfo:
+      'Care: medium-bright indirect light, high humidity (70%+), chunky well-aerated potting mix.',
     isFeatured: true,
     isLimitedAvailability: true,
     createdAt: '2026-05-20',
@@ -160,10 +165,12 @@ export const products: Product[] = [
     reviewCount: 9,
     sku: 'UR-ANT-WAR',
     tags: ['velvet leaf', 'rare', 'collector'],
-    shortDescription: 'The "Queen Anthurium" — long pendant velvet leaves prized by serious collectors.',
+    shortDescription:
+      'The "Queen Anthurium" — long pendant velvet leaves prized by serious collectors.',
     description:
       'Anthurium warocqueanum develops elongated, pendulous velvet leaves as it matures, making it one of the most dramatic specimens in any collection.',
-    additionalInfo: 'Care: high humidity essential, bright indirect light, avoid overwatering the aerial roots.',
+    additionalInfo:
+      'Care: high humidity essential, bright indirect light, avoid overwatering the aerial roots.',
     isFeatured: false,
     isLimitedAvailability: true,
     createdAt: '2026-06-01',
@@ -186,7 +193,8 @@ export const products: Product[] = [
     shortDescription: 'Sculptural candelabra succulent with striking yellow-and-green variegation.',
     description:
       'A dramatic, architectural succulent with candelabra-like branching and vivid variegated coloring, ideal as a statement piece.',
-    additionalInfo: 'Care: full to bright light, infrequent watering, well-draining cactus mix. Sap can irritate skin — handle with care.',
+    additionalInfo:
+      'Care: full to bright light, infrequent watering, well-draining cactus mix. Sap can irritate skin — handle with care.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-03-02',
@@ -232,7 +240,8 @@ export const products: Product[] = [
     shortDescription: 'Delicate trailing vine with heart-shaped, pink-and-cream variegated leaves.',
     description:
       'A dainty, fast-trailing succulent vine that looks stunning in a hanging planter, with soft pink new growth and cream variegation.',
-    additionalInfo: 'Care: bright light, let soil dry between waterings, tolerates some direct morning sun.',
+    additionalInfo:
+      'Care: bright light, let soil dry between waterings, tolerates some direct morning sun.',
     isFeatured: true,
     isLimitedAvailability: false,
     createdAt: '2026-04-05',
@@ -252,7 +261,8 @@ export const products: Product[] = [
     shortDescription: 'Powdery blue-lavender rosette with soft cream variegation along the edges.',
     description:
       'A compact rosette-forming echeveria with a dusty blue hue and delicate marginal variegation that intensifies in bright light.',
-    additionalInfo: 'Care: full sun to bright light, infrequent deep watering, gritty succulent mix.',
+    additionalInfo:
+      'Care: full sun to bright light, infrequent deep watering, gritty succulent mix.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-01-20',
@@ -275,7 +285,8 @@ export const products: Product[] = [
     shortDescription: 'Majestic silvery-blue fan palm, a true statement specimen.',
     description:
       'The Bismarck Palm develops enormous silvery-blue fan-shaped fronds as it matures, making it one of the most striking ornamental palms available.',
-    additionalInfo: 'Care: full sun once acclimated, drought tolerant once established, protect from frost.',
+    additionalInfo:
+      'Care: full sun once acclimated, drought tolerant once established, protect from frost.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-03-28',
@@ -295,7 +306,8 @@ export const products: Product[] = [
     shortDescription: 'Distinctive palm with fronds arranged in a striking three-sided pattern.',
     description:
       'Named for its unique triangular stem arrangement, this Madagascar native brings architectural interest to any bright indoor or patio setting.',
-    additionalInfo: 'Care: bright light, regular watering with good drainage, tolerates brief cool snaps once mature.',
+    additionalInfo:
+      'Care: bright light, regular watering with good drainage, tolerates brief cool snaps once mature.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-02-08',
@@ -338,7 +350,8 @@ export const products: Product[] = [
     shortDescription: 'Striking white, green and purple variegated prayer plant foliage.',
     description:
       'One of the most dramatically variegated prayer plants available, with leaves folding up gracefully in the evening — a rewarding, expressive plant for humid spaces.',
-    additionalInfo: 'Care: high humidity, filtered light, distilled or rain water preferred to avoid leaf tip burn.',
+    additionalInfo:
+      'Care: high humidity, filtered light, distilled or rain water preferred to avoid leaf tip burn.',
     isFeatured: false,
     isLimitedAvailability: false,
     createdAt: '2026-01-11',
@@ -361,7 +374,8 @@ export const products: Product[] = [
     shortDescription: 'Arrow-shaped leaves with crisp white variegation, an easygoing climber.',
     description:
       'A more accessible variegated aroid that still delivers striking white patterning, with an easy climbing habit that fills out beautifully on a pole.',
-    additionalInfo: 'Care: bright indirect light, moderate humidity, allow to climb for larger, more arrow-shaped mature leaves.',
+    additionalInfo:
+      'Care: bright indirect light, moderate humidity, allow to climb for larger, more arrow-shaped mature leaves.',
     isFeatured: false,
     isLimitedAvailability: true,
     createdAt: '2026-05-15',

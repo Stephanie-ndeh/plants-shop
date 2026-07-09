@@ -22,7 +22,9 @@ onMounted(() => {
 
 <template>
   <div v-if="!cartStore.isEmpty">
-    <h1 class="mb-8 font-heading text-3xl font-semibold text-text-primary">{{ t('checkout.title') }}</h1>
+    <h1 class="mb-8 font-heading text-3xl font-semibold text-text-primary">
+      {{ t('checkout.title') }}
+    </h1>
 
     <form class="grid gap-10 lg:grid-cols-[1fr_360px]" @submit.prevent="placeOrder">
       <div class="flex flex-col gap-10">
@@ -37,7 +39,10 @@ onMounted(() => {
         </Button>
       </div>
 
-      <CheckoutOrderSummary :shipping-rate="state.shippingRate" :shipping-method="state.shippingMethod" />
+      <CheckoutOrderSummary
+        :shipping-rate="state.shippingRate"
+        :shipping-method="state.shippingMethod"
+      />
     </form>
   </div>
 </template>

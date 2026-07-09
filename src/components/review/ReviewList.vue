@@ -14,7 +14,11 @@ const { t } = useI18n()
     {{ t('product.noReviews') }}
   </div>
   <ul v-else class="flex flex-col gap-6">
-    <li v-for="review in reviews" :key="review.id" class="border-b border-border pb-6 last:border-b-0">
+    <li
+      v-for="review in reviews"
+      :key="review.id"
+      class="border-b border-border pb-6 last:border-b-0"
+    >
       <div class="mb-1 flex items-center justify-between">
         <span class="text-sm font-medium text-text-primary">{{ review.author }}</span>
         <span class="text-xs text-text-muted">{{ formatDate(review.createdAt) }}</span>

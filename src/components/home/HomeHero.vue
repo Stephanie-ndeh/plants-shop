@@ -12,7 +12,9 @@ useFadeUp(sectionEl)
 
 <template>
   <section ref="sectionEl" class="fade-up border-b border-border bg-surface-sunken">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24 lg:px-8">
+    <div
+      class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-24 lg:px-8"
+    >
       <div>
         <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-brand-secondary">
           {{ t('home.heroEyebrow') }}

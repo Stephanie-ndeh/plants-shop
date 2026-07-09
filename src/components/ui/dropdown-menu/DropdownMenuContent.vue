@@ -11,6 +11,7 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   align: 'end',
   sideOffset: 8,
+  class: '',
 })
 </script>
 

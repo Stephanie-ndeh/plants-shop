@@ -1,6 +1,12 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { Resend } from 'resend'
-import type { BillingShippingDetails, CartItem, Order, PaymentMethod, ShippingMethod } from '../src/types'
+import type {
+  BillingShippingDetails,
+  CartItem,
+  Order,
+  PaymentMethod,
+  ShippingMethod,
+} from '../src/types'
 
 interface PlaceOrderPayload {
   items: CartItem[]
@@ -25,12 +31,12 @@ function isValidPayload(body: unknown): body is PlaceOrderPayload {
   const payload = body as Partial<PlaceOrderPayload> | null
   return Boolean(
     payload &&
-      Array.isArray(payload.items) &&
-      payload.items.length > 0 &&
-      payload.billing?.email &&
-      payload.shippingMethod &&
-      payload.paymentMethod &&
-      typeof payload.total === 'number',
+    Array.isArray(payload.items) &&
+    payload.items.length > 0 &&
+    payload.billing?.email &&
+    payload.shippingMethod &&
+    payload.paymentMethod &&
+    typeof payload.total === 'number',
   )
 }
 

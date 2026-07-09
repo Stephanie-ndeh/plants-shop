@@ -8,6 +8,7 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   orientation: 'horizontal',
+  class: '',
 })
 </script>
 

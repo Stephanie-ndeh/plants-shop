@@ -18,7 +18,9 @@ function subscribe() {
 
 <template>
   <div class="border-b border-border bg-brand-primary">
-    <div class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6 lg:px-8">
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6 lg:px-8"
+    >
       <h3 class="font-heading text-xl font-semibold text-text-inverse">
         {{ t('footer.newsletterTitle') }}
       </h3>

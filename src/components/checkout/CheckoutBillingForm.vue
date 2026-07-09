@@ -11,7 +11,9 @@ const { t } = useI18n()
 
 <template>
   <div class="flex flex-col gap-4">
-    <h2 class="font-heading text-lg font-semibold text-text-primary">{{ t('checkout.billingTitle') }}</h2>
+    <h2 class="font-heading text-lg font-semibold text-text-primary">
+      {{ t('checkout.billingTitle') }}
+    </h2>
 
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="sm:col-span-2">

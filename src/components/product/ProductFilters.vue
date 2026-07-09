@@ -58,7 +58,11 @@ function childrenOf(slug: string) {
           <RouterLink
             :to="{ name: 'shop' }"
             class="block rounded-md px-2 py-1.5"
-            :class="!activeCategorySlug ? 'bg-surface-sunken font-medium text-brand-primary' : 'text-text-muted hover:text-text-primary'"
+            :class="
+              !activeCategorySlug
+                ? 'bg-surface-sunken font-medium text-brand-primary'
+                : 'text-text-muted hover:text-text-primary'
+            "
           >
             All Plants
           </RouterLink>
@@ -67,16 +71,27 @@ function childrenOf(slug: string) {
           <RouterLink
             :to="{ name: 'shop', params: { categorySlug: category.slug } }"
             class="block rounded-md px-2 py-1.5"
-            :class="activeCategorySlug === category.slug ? 'bg-surface-sunken font-medium text-brand-primary' : 'text-text-muted hover:text-text-primary'"
+            :class="
+              activeCategorySlug === category.slug
+                ? 'bg-surface-sunken font-medium text-brand-primary'
+                : 'text-text-muted hover:text-text-primary'
+            "
           >
             {{ category.name }}
           </RouterLink>
-          <ul v-if="childrenOf(category.slug).length" class="ml-3 flex flex-col gap-1 border-l border-border pl-2">
+          <ul
+            v-if="childrenOf(category.slug).length"
+            class="ml-3 flex flex-col gap-1 border-l border-border pl-2"
+          >
             <li v-for="child in childrenOf(category.slug)" :key="child.id">
               <RouterLink
                 :to="{ name: 'shop', params: { categorySlug: child.slug } }"
                 class="block rounded-md px-2 py-1 text-xs"
-                :class="activeCategorySlug === child.slug ? 'font-medium text-brand-primary' : 'text-text-muted hover:text-text-primary'"
+                :class="
+                  activeCategorySlug === child.slug
+                    ? 'font-medium text-brand-primary'
+                    : 'text-text-muted hover:text-text-primary'
+                "
               >
                 {{ child.name }}
               </RouterLink>

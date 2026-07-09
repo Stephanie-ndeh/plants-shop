@@ -21,7 +21,9 @@ function clearCart() {
 
 <template>
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <h1 class="mb-8 font-heading text-3xl font-semibold text-text-primary">{{ t('cart.title') }}</h1>
+    <h1 class="mb-8 font-heading text-3xl font-semibold text-text-primary">
+      {{ t('cart.title') }}
+    </h1>
 
     <EmptyCartState v-if="cartStore.isEmpty" />
 
@@ -34,7 +36,12 @@ function clearCart() {
           <RouterLink :to="{ name: 'shop' }" class="animated-link text-sm text-brand-primary">
             {{ t('cart.continueShopping') }}
           </RouterLink>
-          <Button variant="ghost" size="sm" class="text-danger hover:bg-danger/10 hover:text-danger" @click="clearCart">
+          <Button
+            variant="ghost"
+            size="sm"
+            class="text-danger hover:bg-danger/10 hover:text-danger"
+            @click="clearCart"
+          >
             <Trash2 class="h-4 w-4" />
             {{ t('cart.clearCart') }}
           </Button>

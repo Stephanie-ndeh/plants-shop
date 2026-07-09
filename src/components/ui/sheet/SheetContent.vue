@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from 'reka-ui'
+import {
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+} from 'reka-ui'
 import { X } from 'lucide-vue-next'
 import { cn } from '@/lib/utils'
 
@@ -11,6 +18,8 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {
   side: 'right',
+  title: '',
+  class: '',
 })
 
 const sideClasses: Record<NonNullable<Props['side']>, string> = {
@@ -50,7 +59,7 @@ const sideOffset: Record<NonNullable<Props['side']>, Record<string, string>> = {
           <X class="h-5 w-5" />
         </DialogClose>
       </div>
-      <DialogDescription class="sr-only">{{ title ?? 'Panel' }}</DialogDescription>
+      <DialogDescription class="sr-only">{{ title || 'Panel' }}</DialogDescription>
       <div class="flex-1 overflow-y-auto">
         <slot />
       </div>

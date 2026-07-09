@@ -12,7 +12,10 @@ const cartStore = useCartStore()
 </script>
 
 <template>
-  <div class="flex gap-3 py-3" :class="props.compact ? '' : 'border-b border-border last:border-b-0'">
+  <div
+    class="flex gap-3 py-3"
+    :class="props.compact ? '' : 'border-b border-border last:border-b-0'"
+  >
     <img
       :src="item.image"
       :alt="item.name"

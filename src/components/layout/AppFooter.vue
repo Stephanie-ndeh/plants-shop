@@ -13,7 +13,10 @@ const year = new Date().getFullYear()
 
     <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
       <div class="md:col-span-2">
-        <RouterLink :to="{ name: 'home' }" class="flex items-center gap-2 font-heading text-lg font-semibold text-brand-primary">
+        <RouterLink
+          :to="{ name: 'home' }"
+          class="flex items-center gap-2 font-heading text-lg font-semibold text-brand-primary"
+        >
           <Leaf class="h-5 w-5" />
           <span>Understory Rarities</span>
         </RouterLink>
@@ -27,9 +30,21 @@ const year = new Date().getFullYear()
           {{ t('footer.quickLinksTitle') }}
         </h3>
         <ul class="mt-3 flex flex-col gap-2 text-sm text-text-muted">
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'about' }">{{ t('nav.about') }}</RouterLink></li>
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'faq' }">{{ t('footer.faq') }}</RouterLink></li>
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'contact' }">{{ t('nav.contact') }}</RouterLink></li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'about' }">{{
+              t('nav.about')
+            }}</RouterLink>
+          </li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'faq' }">{{
+              t('footer.faq')
+            }}</RouterLink>
+          </li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'contact' }">{{
+              t('nav.contact')
+            }}</RouterLink>
+          </li>
         </ul>
       </div>
 
@@ -38,9 +53,21 @@ const year = new Date().getFullYear()
           {{ t('footer.helpTitle') }}
         </h3>
         <ul class="mt-3 flex flex-col gap-2 text-sm text-text-muted">
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'shipping-policy' }">{{ t('footer.shippingPolicy') }}</RouterLink></li>
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'privacy-policy' }">{{ t('footer.privacyPolicy') }}</RouterLink></li>
-          <li><RouterLink class="hover:text-brand-primary" :to="{ name: 'refund-returns-policy' }">{{ t('footer.refundPolicy') }}</RouterLink></li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'shipping-policy' }">{{
+              t('footer.shippingPolicy')
+            }}</RouterLink>
+          </li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'privacy-policy' }">{{
+              t('footer.privacyPolicy')
+            }}</RouterLink>
+          </li>
+          <li>
+            <RouterLink class="hover:text-brand-primary" :to="{ name: 'refund-returns-policy' }">{{
+              t('footer.refundPolicy')
+            }}</RouterLink>
+          </li>
         </ul>
       </div>
     </div>

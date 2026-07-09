@@ -26,7 +26,11 @@ watch(
         :aria-current="index === activeIndex ? 'true' : undefined"
         @click="activeIndex = index"
       >
-        <img :src="image" :alt="`${alt} thumbnail ${index + 1}`" class="h-full w-full object-cover" />
+        <img
+          :src="image"
+          :alt="`${alt} thumbnail ${index + 1}`"
+          class="h-full w-full object-cover"
+        />
       </button>
     </div>
   </div>

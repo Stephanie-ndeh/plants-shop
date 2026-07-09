@@ -22,7 +22,8 @@ const highlights = [
   {
     slug: 'succulents',
     title: 'Collector Succulents',
-    description: 'Sculptural Euphorbia and trailing variegated succulents for any light-filled space.',
+    description:
+      'Sculptural Euphorbia and trailing variegated succulents for any light-filled space.',
     image: 'https://placehold.co/700x500/2f6b3a/f6f3ec?text=Succulents',
   },
   {
@@ -40,9 +41,18 @@ const highlights = [
       {{ t('home.categoriesTitle') }}
     </h2>
     <div ref="gridEl" class="grid gap-6 md:grid-cols-3">
-      <div v-for="item in highlights" :key="item.slug" class="stagger-item hover-lift overflow-hidden rounded-lg border border-border bg-surface-alt">
+      <div
+        v-for="item in highlights"
+        :key="item.slug"
+        class="stagger-item hover-lift overflow-hidden rounded-lg border border-border bg-surface-alt"
+      >
         <div class="zoom-image aspect-[4/3] overflow-hidden">
-          <img :src="item.image" :alt="item.title" class="h-full w-full object-cover" loading="lazy" />
+          <img
+            :src="item.image"
+            :alt="item.title"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
         </div>
         <div class="p-5">
           <h3 class="font-heading text-lg font-semibold text-text-primary">{{ item.title }}</h3>
