@@ -1,0 +1,263 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand palette */
+  --color-brand-primary: #1f3b2c;
+  --color-brand-primary-hover: #16291e;
+  --color-brand-secondary: #b5654a;
+  --color-brand-secondary-hover: #98503a;
+  --color-surface: #f6f3ec;
+  --color-surface-alt: #ffffff;
+  --color-surface-sunken: #ede7d9;
+
+  /* Text */
+  --color-text-primary: #1c1c1a;
+  --color-text-muted: #625f57;
+  --color-text-inverse: #f6f3ec;
+
+  /* Borders / dividers */
+  --color-border: #e2dccc;
+  --color-border-strong: #c9c1ac;
+
+  /* Semantic */
+  --color-success: #2f6b3a;
+  --color-warning: #b8862f;
+  --color-danger: #a83c3c;
+
+  /* Popover / overlay */
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1c1c1a;
+  --color-overlay: rgb(28 28 26 / 55%);
+
+  /* Skeleton */
+  --color-skeleton-base: #e9e4d6;
+  --color-skeleton-shine: #f6f3ec;
+
+  /* Typography */
+  --font-heading: 'Fraunces', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-surface);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Motion utilities                                                       */
+/* ---------------------------------------------------------------------- */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease var(--delay, 0s),
+    transform 0.5s ease var(--delay, 0s);
+}
+
+.stagger-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hover-lift {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -12px rgb(31 59 44 / 25%);
+}
+
+.animated-link {
+  position: relative;
+}
+
+.animated-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.animated-link:hover::after {
+  transform: scaleX(1);
+}
+
+.zoom-image {
+  overflow: hidden;
+}
+
+.zoom-image img {
+  transition: transform 0.5s ease;
+}
+
+.zoom-image:hover img {
+  transform: scale(1.06);
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-skeleton-base);
+  border-radius: var(--radius-md);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-skeleton-shine),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Drawer / sheet transitions (driven by reka-ui's [data-state] on the sheet content/overlay) */
+.sheet-content {
+  transition: transform 0.3s ease;
+}
+
+.sheet-content[data-state='closed'] {
+  transform: translate(var(--sheet-offset-x, 0), var(--sheet-offset-y, 0));
+}
+
+.sheet-content[data-state='open'] {
+  transform: translate(0, 0);
+}
+
+.sheet-overlay {
+  transition: opacity 0.25s ease;
+}
+
+.sheet-overlay[data-state='closed'] {
+  opacity: 0;
+}
+
+.sheet-overlay[data-state='open'] {
+  opacity: 1;
+}
+
+/* Dropdown menu transitions (driven by reka-ui's [data-state] on the content panel) */
+.dropdown-content {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  transform-origin: var(--reka-dropdown-menu-content-transform-origin);
+}
+
+.dropdown-content[data-state='closed'] {
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+}
+
+.dropdown-content[data-state='open'] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Mobile menu transitions */
+.menu-enter-active,
+.menu-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Toast transitions */
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .stagger-item,
+  .hover-lift,
+  .animated-link::after,
+  .zoom-image img,
+  .skeleton::after,
+  .sheet-content,
+  .sheet-overlay,
+  .dropdown-content,
+  .menu-enter-active,
+  .menu-leave-active,
+  .toast-enter-active,
+  .toast-leave-active {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .fade-up,
+  .stagger-item {
+    opacity: 1;
+    transform: none;
+  }
+}
