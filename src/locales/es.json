@@ -110,6 +110,7 @@
     "state": "Estado / Región",
     "zip": "Código postal",
     "country": "País",
+    "countryPlaceholder": "Selecciona tu país",
     "shippingMethodTitle": "Método de envío",
     "shippingStandardTitle": "Envío estándar",
     "shippingStandardEta": "Entrega en 3 a 5 días hábiles",

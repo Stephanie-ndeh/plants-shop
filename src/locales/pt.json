@@ -110,6 +110,7 @@
     "state": "Estado / Região",
     "zip": "CEP",
     "country": "País",
+    "countryPlaceholder": "Selecione seu país",
     "shippingMethodTitle": "Método de envio",
     "shippingStandardTitle": "Envio padrão",
     "shippingStandardEta": "Entrega em 3 a 5 dias úteis",

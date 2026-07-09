@@ -68,6 +68,10 @@ function renderOrderEmailHtml(payload: PlaceOrderPayload, orderId: string) {
         ${payload.billing.city}, ${payload.billing.state} ${payload.billing.zip}<br />
         ${payload.billing.country}
       </p>
+      <p>
+        Email: ${payload.billing.email}<br />
+        Phone: ${payload.billing.phone}
+      </p>
       <p>Payment method: ${payload.paymentMethod}</p>
     </div>
   `
@@ -90,23 +94,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const emailHtml = renderOrderEmailHtml(payload, orderId)
 
   try {
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: payload.billing.email,
       subject: `Your order ${orderId} is confirmed`,
       html: emailHtml,
     })
+    if (error) console.error('Failed to send buyer confirmation email', error)
+  } catch (error) {
+    console.error('Failed to send buyer confirmation email', error)
+  }
 
-    if (NOTIFICATION_EMAIL) {
-      await resend.emails.send({
+  if (NOTIFICATION_EMAIL) {
+    try {
+      const { error } = await resend.emails.send({
         from: FROM_EMAIL,
         to: NOTIFICATION_EMAIL,
         subject: `New order ${orderId}`,
         html: emailHtml,
       })
+      if (error) console.error('Failed to send order notification email', error)
+    } catch (error) {
+      console.error('Failed to send order notification email', error)
     }
-  } catch (error) {
-    console.error('Failed to send order confirmation email', error)
   }
 
   const order: Order = { id: orderId, createdAt, ...payload }
