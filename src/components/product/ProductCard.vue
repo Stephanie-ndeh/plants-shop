@@ -38,12 +38,20 @@ function quickAdd() {
     <div class="skeleton h-4 w-1/2" />
   </div>
 
-  <div v-else class="group hover-lift flex flex-col rounded-lg border border-border bg-surface-alt p-3">
+  <div
+    v-else
+    class="group hover-lift flex flex-col rounded-lg border border-border bg-surface-alt p-3"
+  >
     <RouterLink
       :to="{ name: 'product-detail', params: { slug: product.slug } }"
       class="zoom-image relative mb-3 block aspect-square overflow-hidden rounded-md bg-surface-sunken"
     >
-      <img :src="product.images[0]" :alt="product.name" class="h-full w-full object-cover" loading="lazy" />
+      <img
+        :src="product.images[0]"
+        :alt="product.name"
+        class="h-full w-full object-cover"
+        loading="lazy"
+      />
       <Badge v-if="product.isLimitedAvailability" variant="accent" class="absolute left-2 top-2">
         Limited
       </Badge>

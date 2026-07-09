@@ -23,7 +23,10 @@ const navLinks = [
 <template>
   <header class="sticky top-0 z-30 border-b border-border bg-surface-alt/95 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-      <RouterLink :to="{ name: 'home' }" class="flex items-center gap-2 font-heading text-lg font-semibold text-brand-primary">
+      <RouterLink
+        :to="{ name: 'home' }"
+        class="flex items-center gap-2 font-heading text-lg font-semibold text-brand-primary"
+      >
         <Leaf class="h-5 w-5" />
         <span>Understory Rarities</span>
       </RouterLink>

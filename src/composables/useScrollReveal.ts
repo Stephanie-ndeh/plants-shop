@@ -1,6 +1,9 @@
 import { onBeforeUnmount, onMounted, type Ref } from 'vue'
 
-export function useScrollReveal(container: Ref<HTMLElement | null>, itemSelector = '.stagger-item') {
+export function useScrollReveal(
+  container: Ref<HTMLElement | null>,
+  itemSelector = '.stagger-item',
+) {
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {

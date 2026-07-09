@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { DropdownMenuItemIndicator, DropdownMenuRadioItem as RekaDropdownMenuRadioItem } from 'reka-ui'
+import {
+  DropdownMenuItemIndicator,
+  DropdownMenuRadioItem as RekaDropdownMenuRadioItem,
+} from 'reka-ui'
 import { Check } from 'lucide-vue-next'
 import { cn } from '@/lib/utils'
 

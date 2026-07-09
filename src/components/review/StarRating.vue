@@ -17,7 +17,12 @@ const sizeClass = props.size === 'sm' ? 'h-3.5 w-3.5' : 'h-5 w-5'
     <Star
       v-for="index in 5"
       :key="index"
-      :class="[sizeClass, index <= Math.round(rating) ? 'fill-brand-secondary text-brand-secondary' : 'text-border-strong']"
+      :class="[
+        sizeClass,
+        index <= Math.round(rating)
+          ? 'fill-brand-secondary text-brand-secondary'
+          : 'text-border-strong',
+      ]"
     />
   </div>
 </template>

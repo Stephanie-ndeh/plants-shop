@@ -1,4 +1,10 @@
-import type { BillingShippingDetails, CartItem, Order, PaymentMethod, ShippingMethod } from '@/types'
+import type {
+  BillingShippingDetails,
+  CartItem,
+  Order,
+  PaymentMethod,
+  ShippingMethod,
+} from '@/types'
 
 export interface PlaceOrderPayload {
   items: CartItem[]

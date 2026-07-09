@@ -13,29 +13,58 @@ const { t } = useI18n()
 const paymentMethod = defineModel<PaymentMethod | null>('paymentMethod', { required: true })
 
 const options: { value: PaymentMethod; titleKey: string; descKey: string; noticeKey: string }[] = [
-  { value: 'card', titleKey: 'checkout.paymentMethodCardTitle', descKey: 'checkout.paymentMethodCardDesc', noticeKey: 'checkout.paymentRedirectCardNotice' },
-  { value: 'paypal', titleKey: 'checkout.paymentMethodPaypalTitle', descKey: 'checkout.paymentMethodPaypalDesc', noticeKey: 'checkout.paymentRedirectPaypalNotice' },
-  { value: 'crypto', titleKey: 'checkout.paymentMethodCryptoTitle', descKey: 'checkout.paymentMethodCryptoDesc', noticeKey: 'checkout.paymentRedirectCryptoNotice' },
+  {
+    value: 'card',
+    titleKey: 'checkout.paymentMethodCardTitle',
+    descKey: 'checkout.paymentMethodCardDesc',
+    noticeKey: 'checkout.paymentRedirectCardNotice',
+  },
+  {
+    value: 'paypal',
+    titleKey: 'checkout.paymentMethodPaypalTitle',
+    descKey: 'checkout.paymentMethodPaypalDesc',
+    noticeKey: 'checkout.paymentRedirectPaypalNotice',
+  },
+  {
+    value: 'crypto',
+    titleKey: 'checkout.paymentMethodCryptoTitle',
+    descKey: 'checkout.paymentMethodCryptoDesc',
+    noticeKey: 'checkout.paymentRedirectCryptoNotice',
+  },
 ]
 
-const selectedOption = computed(() => options.find((option) => option.value === paymentMethod.value))
+const selectedOption = computed(() =>
+  options.find((option) => option.value === paymentMethod.value),
+)
 </script>
 
 <template>
   <div class="flex flex-col gap-4">
-    <h2 class="font-heading text-lg font-semibold text-text-primary">{{ t('checkout.paymentTitle') }}</h2>
+    <h2 class="font-heading text-lg font-semibold text-text-primary">
+      {{ t('checkout.paymentTitle') }}
+    </h2>
 
-    <div class="flex items-start gap-2 rounded-md border border-border bg-surface-sunken p-3 text-xs text-text-muted">
+    <div
+      class="flex items-start gap-2 rounded-md border border-border bg-surface-sunken p-3 text-xs text-text-muted"
+    >
       <ShieldCheck class="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
       <p>{{ t('checkout.paymentSimulatedNotice') }}</p>
     </div>
 
-    <div role="radiogroup" :aria-label="t('checkout.paymentTitle')" class="grid gap-3 sm:grid-cols-3">
+    <div
+      role="radiogroup"
+      :aria-label="t('checkout.paymentTitle')"
+      class="grid gap-3 sm:grid-cols-3"
+    >
       <label
         v-for="option in options"
         :key="option.value"
         class="flex cursor-pointer flex-col gap-3 rounded-lg border p-4 transition-colors"
-        :class="paymentMethod === option.value ? 'border-brand-primary bg-surface-sunken' : 'border-border bg-surface-alt hover:border-border-strong'"
+        :class="
+          paymentMethod === option.value
+            ? 'border-brand-primary bg-surface-sunken'
+            : 'border-border bg-surface-alt hover:border-border-strong'
+        "
       >
         <div class="flex items-center justify-between">
           <input
@@ -60,7 +89,10 @@ const selectedOption = computed(() => options.find((option) => option.value === 
       </label>
     </div>
 
-    <p v-if="selectedOption" class="rounded-md border border-border bg-surface-alt p-3 text-sm text-text-muted">
+    <p
+      v-if="selectedOption"
+      class="rounded-md border border-border bg-surface-alt p-3 text-sm text-text-muted"
+    >
       {{ t(selectedOption.noticeKey) }}
     </p>
   </div>

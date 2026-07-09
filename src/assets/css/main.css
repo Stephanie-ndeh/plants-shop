@@ -150,12 +150,7 @@
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-skeleton-shine),
-    transparent
-  );
+  background-image: linear-gradient(90deg, transparent, var(--color-skeleton-shine), transparent);
   animation: shimmer 1.6s infinite;
 }
 

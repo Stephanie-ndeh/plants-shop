@@ -18,7 +18,11 @@ const cartStore = useCartStore()
 
     <ul class="mb-4 flex flex-col gap-3">
       <li v-for="item in cartStore.items" :key="item.variantId" class="flex items-center gap-3">
-        <img :src="item.image" :alt="item.name" class="h-12 w-12 rounded-md border border-border object-cover" />
+        <img
+          :src="item.image"
+          :alt="item.name"
+          class="h-12 w-12 rounded-md border border-border object-cover"
+        />
         <div class="flex-1 text-sm">
           <p class="font-medium text-text-primary">{{ item.name }}</p>
           <p class="text-xs text-text-muted">{{ item.variantLabel }} × {{ item.quantity }}</p>
@@ -40,11 +44,17 @@ const cartStore = useCartStore()
       </div>
       <div class="flex justify-between text-text-muted">
         <span>{{ t('checkout.shipping') }}</span>
-        <span class="text-text-primary">{{ shippingMethod ? formatUSD(shippingRate) : t('checkout.shippingPending') }}</span>
+        <span class="text-text-primary">{{
+          shippingMethod ? formatUSD(shippingRate) : t('checkout.shippingPending')
+        }}</span>
       </div>
-      <div class="mt-2 flex justify-between border-t border-border pt-3 font-heading text-base font-semibold text-text-primary">
+      <div
+        class="mt-2 flex justify-between border-t border-border pt-3 font-heading text-base font-semibold text-text-primary"
+      >
         <span>{{ t('checkout.total') }}</span>
-        <span>{{ formatUSD(Math.max(0, cartStore.subtotal - cartStore.discountAmount + shippingRate)) }}</span>
+        <span>{{
+          formatUSD(Math.max(0, cartStore.subtotal - cartStore.discountAmount + shippingRate))
+        }}</span>
       </div>
     </div>
   </div>

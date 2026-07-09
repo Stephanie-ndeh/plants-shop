@@ -25,16 +25,8 @@ watch(
   () => (mobileFiltersOpen.value = false),
 )
 
-const {
-  filters,
-  categorySlug,
-  pagedProducts,
-  total,
-  pageCount,
-  pageSize,
-  setPage,
-  clearFilters,
-} = useProductFilters(computed(() => productsStore.products))
+const { filters, categorySlug, pagedProducts, total, pageCount, pageSize, setPage, clearFilters } =
+  useProductFilters(computed(() => productsStore.products))
 
 const rangeFrom = computed(() => (total.value === 0 ? 0 : (filters.page - 1) * pageSize + 1))
 const rangeTo = computed(() => Math.min(filters.page * pageSize, total.value))
@@ -76,7 +68,10 @@ const rangeTo = computed(() => Math.min(filters.page * pageSize, total.value))
 
         <ProductGrid :products="pagedProducts" :loading="productsStore.isLoading" />
 
-        <div v-if="!productsStore.isLoading && total === 0" class="flex flex-col items-center gap-4 py-16 text-center">
+        <div
+          v-if="!productsStore.isLoading && total === 0"
+          class="flex flex-col items-center gap-4 py-16 text-center"
+        >
           <p class="text-text-muted">{{ t('shop.noResults') }}</p>
           <Button variant="outline" @click="clearFilters">{{ t('shop.clearFilters') }}</Button>
         </div>

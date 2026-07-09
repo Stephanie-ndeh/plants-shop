@@ -18,7 +18,9 @@ const pages = computed(() => Array.from({ length: props.pageCount }, (_, i) => i
       :class="
         cn(
           'flex h-9 w-9 items-center justify-center rounded-md text-sm',
-          p === page ? 'bg-brand-primary text-text-inverse' : 'text-text-primary hover:bg-surface-sunken',
+          p === page
+            ? 'bg-brand-primary text-text-inverse'
+            : 'text-text-primary hover:bg-surface-sunken',
         )
       "
       :aria-current="p === page ? 'page' : undefined"

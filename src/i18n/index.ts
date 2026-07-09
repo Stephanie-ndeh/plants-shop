@@ -13,7 +13,8 @@ const STORAGE_KEY = 'rare-plant-shop-locale'
 function getInitialLocale(): SupportedLocale {
   if (typeof window === 'undefined') return 'en'
   const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored && SUPPORTED_LOCALES.includes(stored as SupportedLocale)) return stored as SupportedLocale
+  if (stored && SUPPORTED_LOCALES.includes(stored as SupportedLocale))
+    return stored as SupportedLocale
   return 'en'
 }
 

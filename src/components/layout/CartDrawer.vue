@@ -30,7 +30,12 @@ function goToCheckout() {
       </div>
       <template v-else>
         <div class="flex flex-col">
-          <CartLineItem v-for="item in cartStore.items" :key="item.variantId" :item="item" compact />
+          <CartLineItem
+            v-for="item in cartStore.items"
+            :key="item.variantId"
+            :item="item"
+            compact
+          />
         </div>
         <div class="mt-4 border-t border-border pt-4">
           <div class="mb-4 flex items-center justify-between text-sm font-semibold">

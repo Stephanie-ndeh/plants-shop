@@ -3,13 +3,7 @@ import { useRoute, useRouter } from 'vue-router'
 import type { Product } from '@/types'
 import { priceRange } from '@/types'
 
-export type SortOption =
-  | 'default'
-  | 'popularity'
-  | 'rating'
-  | 'latest'
-  | 'price-asc'
-  | 'price-desc'
+export type SortOption = 'default' | 'popularity' | 'rating' | 'latest' | 'price-asc' | 'price-desc'
 
 const PAGE_SIZE = 12
 

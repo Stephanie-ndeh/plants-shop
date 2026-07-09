@@ -82,8 +82,13 @@ function addToCart() {
     </div>
   </div>
 
-  <div v-else-if="!product" class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-24 text-center sm:px-6 lg:px-8">
-    <h1 class="font-heading text-2xl font-semibold text-text-primary">{{ t('product.notFoundTitle') }}</h1>
+  <div
+    v-else-if="!product"
+    class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-24 text-center sm:px-6 lg:px-8"
+  >
+    <h1 class="font-heading text-2xl font-semibold text-text-primary">
+      {{ t('product.notFoundTitle') }}
+    </h1>
     <p class="max-w-md text-sm text-text-muted">{{ t('product.notFoundMessage') }}</p>
     <Button as-child>
       <RouterLink :to="{ name: 'shop' }">{{ t('product.notFoundCta') }}</RouterLink>
@@ -111,10 +116,15 @@ function addToCart() {
 
         <div class="mt-2 flex items-center gap-2">
           <StarRating :rating="product.rating" />
-          <span class="text-sm text-text-muted">{{ t('product.reviewsCount', { count: productReviews.length }) }}</span>
+          <span class="text-sm text-text-muted">{{
+            t('product.reviewsCount', { count: productReviews.length })
+          }}</span>
         </div>
 
-        <p v-if="selectedVariant" class="mt-4 font-heading text-2xl font-semibold text-text-primary">
+        <p
+          v-if="selectedVariant"
+          class="mt-4 font-heading text-2xl font-semibold text-text-primary"
+        >
           {{ formatUSD(selectedVariant.price) }}
         </p>
         <p class="mt-1 text-xs text-text-muted">{{ t('product.freeShipping') }}</p>
@@ -131,7 +141,9 @@ function addToCart() {
               </label>
               <QuantitySelector v-model="quantity" />
             </div>
-            <Button size="lg" class="flex-1" @click="addToCart">{{ t('product.addToCart') }}</Button>
+            <Button size="lg" class="flex-1" @click="addToCart">{{
+              t('product.addToCart')
+            }}</Button>
           </div>
         </div>
 
