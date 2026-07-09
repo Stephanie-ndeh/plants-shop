@@ -110,6 +110,7 @@
     "state": "Bundesland / Region",
     "zip": "Postleitzahl",
     "country": "Land",
+    "countryPlaceholder": "Land auswählen",
     "shippingMethodTitle": "Versandart",
     "shippingStandardTitle": "Standardversand",
     "shippingStandardEta": "Lieferung in 3–5 Werktagen",

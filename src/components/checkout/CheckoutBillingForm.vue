@@ -2,6 +2,8 @@
 import { useI18n } from 'vue-i18n'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Select } from '@/components/ui/select'
+import { COUNTRY_OPTIONS } from '@/data/countries'
 import type { BillingShippingDetails } from '@/types'
 
 const model = defineModel<BillingShippingDetails>({ required: true })
@@ -46,7 +48,14 @@ const { t } = useI18n()
       </div>
       <div>
         <Label for="country">{{ t('checkout.country') }}</Label>
-        <Input id="country" v-model="model.country" required class="mt-1.5" />
+        <Select
+          id="country"
+          v-model="model.country"
+          :options="COUNTRY_OPTIONS"
+          :placeholder="t('checkout.countryPlaceholder')"
+          required
+          class="mt-1.5"
+        />
       </div>
     </div>
   </div>

@@ -5,10 +5,17 @@ import type { SelectOption } from '.'
 interface Props {
   options: SelectOption[]
   placeholder?: string
+  required?: boolean
   class?: string
 }
 
-defineProps<Props>()
+withDefaults(defineProps<Props>(), {
+  placeholder: '',
+  required: false,
+  class: '',
+})
+
+defineOptions({ inheritAttrs: false })
 
 const modelValue = defineModel<string>()
 </script>
@@ -17,9 +24,11 @@ const modelValue = defineModel<string>()
   <div class="relative">
     <select
       v-model="modelValue"
+      :required="required"
+      v-bind="$attrs"
       :class="
         cn(
-          'h-11 w-full appearance-none rounded-md border border-border-strong bg-surface-alt px-3 pr-9 text-sm text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary',
+          'h-11 w-full appearance-none rounded-md border border-border-strong bg-surface-alt px-3 pr-9 text-base text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary',
           $props.class,
         )
       "

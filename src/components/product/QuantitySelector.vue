@@ -30,7 +30,7 @@ function increment() {
       type="number"
       min="1"
       :aria-label="t('product.quantity')"
-      class="w-12 border-0 bg-transparent text-center text-sm focus:outline-none"
+      class="w-12 border-0 bg-transparent text-center text-base focus:outline-none"
     />
     <button
       type="button"
